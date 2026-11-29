@@ -1,0 +1,14 @@
+# Hệ điều hành & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Cấu hình môi trường & Database riêng tư
+.env
+config/database.php
+*config.local.php
+
+# Thư mục thư viện & log
+vendor/
+*.log
