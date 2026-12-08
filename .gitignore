@@ -11,4 +11,4 @@ config/database.php
 
 # Thư mục thư viện & log
 vendor/
-*.log
+*.log**/config/database.php
