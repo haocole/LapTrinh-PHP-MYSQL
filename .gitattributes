@@ -1,0 +1,6 @@
+# Chuẩn hóa xuống dòng: file văn bản luôn dùng CRLF khi checkout
+* text=auto eol=crlf
+
+*.png binary
+*.jpg binary
+*.gif binary
