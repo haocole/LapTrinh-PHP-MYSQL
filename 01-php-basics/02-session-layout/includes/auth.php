@@ -1,11 +1,19 @@
 <?php
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+require_once __DIR__ . '/helpers.php';
 
-function e(string $value): string
-{
-    return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
+if (session_status() === PHP_SESSION_NONE) {
+    // Từ chối session ID do client tự đặt (chống session fixation)
+    ini_set('session.use_strict_mode', '1');
+
+    $isHttps = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
+    session_set_cookie_params([
+        'lifetime' => 0,
+        'path' => '/',
+        'secure' => $isHttps,  // Chỉ gửi cookie qua HTTPS khi chạy HTTPS
+        'httponly' => true,    // JavaScript không đọc được cookie phiên
+        'samesite' => 'Lax',   // Hạn chế gửi cookie từ trang web khác
+    ]);
+    session_start();
 }
 
 function isLoggedIn(): bool
