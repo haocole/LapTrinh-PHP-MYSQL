@@ -9,9 +9,11 @@ CREATE TABLE IF NOT EXISTS tasks (
     title VARCHAR(150) NOT NULL,
     description TEXT NULL,
     status ENUM('pending', 'completed') NOT NULL DEFAULT 'pending',
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
-INSERT INTO tasks (title, description, status) VALUES
-('Học kết nối PDO với MySQL', 'Viết file config/database.php và kiểm tra ngoại lệ', 'completed'),
-('Làm chức năng thêm/sửa/xóa task', 'Dùng prepared statements để chống SQL Injection', 'pending');
+-- Dữ liệu mẫu có id cố định để chạy lại script nhiều lần không bị nhân đôi
+INSERT INTO tasks (id, title, description, status) VALUES
+(1, 'Học kết nối PDO với MySQL', 'Viết file config/database.php và kiểm tra ngoại lệ', 'completed'),
+(2, 'Làm chức năng thêm/sửa/xóa task', 'Dùng prepared statements để chống SQL Injection', 'pending')
+ON DUPLICATE KEY UPDATE id = id;
