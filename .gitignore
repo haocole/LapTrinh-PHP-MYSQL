@@ -5,10 +5,11 @@ Thumbs.db
 .idea/
 
 # Cấu hình môi trường & Database riêng tư
+# Dùng **/ để bỏ qua file ở mọi thư mục con (không chỉ ở thư mục gốc)
 .env
-config/database.php
+**/config/database.php
 *config.local.php
 
 # Thư mục thư viện & log
 vendor/
-*.log**/config/database.php
+*.log

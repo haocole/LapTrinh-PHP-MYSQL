@@ -16,6 +16,8 @@ $pageTitle = $pageTitle ?? 'Bài 02 - Session & Layout';
         input { width: 100%; padding: 8px 10px; box-sizing: border-box; }
         .error { color: #c62828; margin-bottom: 12px; }
         .card { background: #f8f9fa; border: 1px solid #e2e6ea; padding: 16px; border-radius: 6px; }
+        .inline-form { display: inline; margin: 0; }
+        .link-button { background: none; border: none; padding: 0; color: #0645ad; text-decoration: underline; font: inherit; cursor: pointer; }
         footer { margin-top: 36px; padding-top: 12px; border-top: 1px solid #eee; color: #666; font-size: 14px; }
     </style>
 </head>
@@ -24,7 +26,10 @@ $pageTitle = $pageTitle ?? 'Bài 02 - Session & Layout';
         <a href="index.php">Trang chủ</a>
         <?php if (isLoggedIn()): ?>
             <a href="dashboard.php">Dashboard</a>
-            <a href="logout.php">Đăng xuất (<?= e($_SESSION['user']['username']) ?>)</a>
+            <form method="POST" action="logout.php" class="inline-form">
+                <?= csrfField() ?>
+                <button type="submit" class="link-button">Đăng xuất (<?= e($_SESSION['user']['username']) ?>)</button>
+            </form>
         <?php else: ?>
             <a href="login.php">Đăng nhập</a>
         <?php endif; ?>
